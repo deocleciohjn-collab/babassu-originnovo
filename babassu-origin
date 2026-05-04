@@ -1,0 +1,80 @@
+import React, { useState } from "react";
+
+export default function BabassuSite() { const [cart, setCart] = useState([]);
+
+const addToCart = (product) => { setCart([...cart, product]); };
+
+const checkout = () => { alert("Redirecting to secure payment (Stripe/PayPal)..."); // Aqui futuramente conecta com Stripe ou PayPal };
+
+return ( <div className="font-sans text-gray-800"> {/* HEADER */} <header className="bg-green-900 text-white p-6 flex justify-between"> <h1 className="text-2xl font-bold">Babassu Origin</h1> <div>Cart: {cart.length}</div> </header>
+
+{/* HERO */}
+  <section className="bg-green-100 text-center p-16">
+    <h2 className="text-4xl font-bold mb-4">
+      Pure Babassu Oil from Brazil
+    </h2>
+    <p className="mb-6">From Maranhão to the World</p>
+  </section>
+
+  {/* PRODUCTS */}
+  <section className="p-12">
+    <h2 className="text-3xl font-bold text-center mb-10">
+      Our Products
+    </h2>
+
+    <div className="grid md:grid-cols-3 gap-8">
+      <div className="border p-6 rounded-2xl shadow">
+        <h3 className="text-xl font-semibold">Babassu Oil 100ml</h3>
+        <p className="my-4">100% Pure Cold Pressed Oil</p>
+        <p className="font-bold mb-4">$19.90</p>
+        <button
+          onClick={() => addToCart("Oil 100ml")}
+          className="bg-green-900 text-white px-4 py-2 rounded"
+        >
+          Add to Cart
+        </button>
+      </div>
+
+      <div className="border p-6 rounded-2xl shadow">
+        <h3 className="text-xl font-semibold">Babassu Oil 250ml</h3>
+        <p className="my-4">Premium Quality Oil</p>
+        <p className="font-bold mb-4">$39.90</p>
+        <button
+          onClick={() => addToCart("Oil 250ml")}
+          className="bg-green-900 text-white px-4 py-2 rounded"
+        >
+          Add to Cart
+        </button>
+      </div>
+
+      <div className="border p-6 rounded-2xl shadow">
+        <h3 className="text-xl font-semibold">Babassu Soap</h3>
+        <p className="my-4">Natural Handmade Soap</p>
+        <p className="font-bold mb-4">$9.90</p>
+        <button
+          onClick={() => addToCart("Soap")}
+          className="bg-green-900 text-white px-4 py-2 rounded"
+        >
+          Add to Cart
+        </button>
+      </div>
+    </div>
+
+    {/* CHECKOUT */}
+    <div className="text-center mt-10">
+      <button
+        onClick={checkout}
+        className="bg-yellow-500 text-white px-8 py-3 rounded-2xl text-lg"
+      >
+        Proceed to Payment
+      </button>
+    </div>
+  </section>
+
+  {/* FOOTER */}
+  <footer className="bg-green-900 text-white text-center p-6">
+    <p>© 2026 Babassu Origin - All Rights Reserved</p>
+  </footer>
+</div>
+
+); }
